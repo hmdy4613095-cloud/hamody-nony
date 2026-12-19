@@ -69,7 +69,7 @@ nav{position:fixed;bottom:12px;left:12px;right:12px;max-width:520px;margin:auto;
 <p class="muted">أدخل كلمة السر للدخول إلى عالمنا<br><span class="en">Enter the password to enter our world</span></p>
 <div class="pinBoxes"><div id="p0"></div><div id="p1"></div><div id="p2"></div><div id="p3"></div></div>
 <div class="keys" id="keys"></div>
-<p class="muted">تلميح: يوم بدايتنا... 1911<br><span class="en">Hint: the day we began</span></p><p id="err"></p>
+<p id="err"></p>
 <p>بحب، صُنع لنا فقط ♥<br><span class="en">Made with love, just for us</span></p>
 <div style="font-size:42px;text-align:left">🌹</div>
 </section>
@@ -92,6 +92,7 @@ nav{position:fixed;bottom:12px;left:12px;right:12px;max-width:520px;margin:auto;
 </div>
 <p>♥ وكل ثانية معاك أحلى<br><span class="en">Every second with you is sweeter</span></p>
 <p class="muted">🎂 أقرب مناسبة: <b id="nextOcc"></b><br><span class="en">Next occasion</span></p>
+<button class="back" onclick="presetAdd('مناسبات')">➕ ضيف مناسبة جاية<small>Add Occasion</small></button>
 </section>
 <section class="card">
 <h2>❤️ عدّاد بحبك</h2><div class="en">I Love You Counter</div>
@@ -144,7 +145,7 @@ nav{position:fixed;bottom:12px;left:12px;right:12px;max-width:520px;margin:auto;
 <div class="page" id="page-places"><div class="card"><h2>📍 أماكننا</h2><div class="en">Our Places</div><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-places"></div></div>
 <div class="page" id="page-firstMeet"><div class="card"><h2>💗 أول مقابلة</h2><div class="en">First Meeting</div><p class="muted">19 / 11 / 2026 ♥</p><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-firstMeet"></div></div>
 <div class="page" id="page-firstOut"><div class="card"><h2>✨ أول خروجة</h2><div class="en">First Date</div><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-firstOut"></div></div>
-<div class="page" id="page-occasions"><div class="card"><h2>🎉 مناسباتنا</h2><div class="en">Our Occasions</div><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-occasions"></div></div>
+<div class="page" id="page-occasions"><div class="card"><h2>🎉 مناسباتنا</h2><div class="en">Our Occasions</div><p class="muted">اللي جاية هتظهر في الرئيسية، واللي عدت امسحها من هنا</p><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-occasions"></div></div>
 <div class="page" id="page-add">
 <section class="card"><h2>ضيف جديد ♥</h2><div class="en">Add New</div>
 <p class="muted">اختار دي تبع ايه، وهتروح لصفحتها لوحدها<br><span class="en">Choose a category</span></p>
@@ -154,9 +155,10 @@ nav{position:fixed;bottom:12px;left:12px;right:12px;max-width:520px;margin:auto;
 <option>افتح لما</option><option>أمنياتنا</option><option>ذكريات كتابة</option><option>أماكن</option>
 <option>أول مقابلة</option><option>أول خروجة</option><option>مناسبات</option>
 </select>
-<input id="ttl" placeholder="العنوان / اسم الأغنية / افتح لما تزعلي / الأمنية">
-<textarea id="note" rows="5" placeholder="اكتب اللي حصل / نص الرسالة / تفاصيل الأمنية"></textarea>
+<input id="ttl" placeholder="العنوان / اسم الأغنية / افتح لما تزعلي / اسم المناسبة">
+<textarea id="note" rows="5" placeholder="اكتب اللي حصل / نص الرسالة / تفاصيل المناسبة"></textarea>
 <input id="songLink" placeholder="رابط الأغنية يوتيوب أو سبوتيفاي (اختياري)" dir="ltr">
+<label class="muted">التاريخ، وللمناسبة اختار يومها الجاي</label>
 <input id="dt" type="date"><input id="photo" type="file" accept="image/*,video/*,audio/*">
 <button id="save">احفظ<small>Save</small></button><p id="msg"></p>
 <button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></section>
@@ -187,13 +189,28 @@ newQuestion();
 function press(k){if(k==="")return;if(k==="⌫")pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;
 for(var j=0;j<4;j++)document.getElementById('p'+j).innerText=pin[j]||"";
 if(pin.length===4){if(pin==="1911")openSite();else{err.innerText="كلمة السر غلط / Wrong password";pin="";setTimeout(function(){for(var j=0;j<4;j++)document.getElementById('p'+j).innerText=""},600)}}}
-function openSite(){lock.style.display='none';site.style.display='block';nav.style.display='grid';tick();setInterval(tick,1000);load();loadMain()}
+function openSite(){lock.style.display='none';site.style.display='block';nav.style.display='grid';addButtons();tick();setInterval(tick,1000);load();loadMain()}
+function presetAdd(c){cat.value=c;showPage('add')}
+function addButtons(){
+var map={photos:'صور',videos:'فيديوهات',songs:'أغانينا المفضلة',messages:'رسايلنا المفضلة',openWhen:'افتح لما',wishes:'أمنياتنا',memories:'ذكريات كتابة',places:'أماكن',firstMeet:'أول مقابلة',firstOut:'أول خروجة',occasions:'مناسبات'};
+Object.keys(map).forEach(function(page){
+var cardEl=document.querySelector('#page-'+page+' .card');
+if(!cardEl||cardEl.querySelector('.addHere'))return;
+var b=document.createElement('button');b.className='addHere';b.innerHTML='➕ ضيف هنا<small>Add Here</small>';
+b.onclick=(function(c){return function(){presetAdd(c)}})(map[page]);
+cardEl.appendChild(b)})}
 function pad(n){return String(n).padStart(2,'0')}
 function tick(){var sec=Math.max(0,Math.floor((Date.now()-new Date("2026-11-19T01:28:00"))/1000));
 d.innerText=Math.floor(sec/86400);h.innerText=pad(Math.floor(sec%86400/3600));m.innerText=pad(Math.floor(sec%3600/60));s.innerText=pad(sec%60);
-var now=new Date(),next=new Date(now.getFullYear(),now.getMonth(),19);
+var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+var future=all.filter(function(x){return catOf(x)==='مناسبات'&&x.memory_date&&new Date(x.memory_date+'T00:00:00')>=today})
+.sort(function(a,b){return String(a.memory_date).localeCompare(String(b.memory_date))});
+if(future.length){var o=future[0],od=new Date(o.memory_date+'T00:00:00');
+var odays=Math.round((od-today)/86400000);
+nextOcc.innerText=odays===0?o.title+' النهارده 🎉':o.title+' بعد '+odays+' يوم ('+od.getDate()+' / '+(od.getMonth()+1)+' / '+od.getFullYear()+')';return}
+var next=new Date(now.getFullYear(),now.getMonth(),19);
 if(now.getDate()>19)next=new Date(now.getFullYear(),now.getMonth()+1,19);
-var days=Math.ceil((next-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+var days=Math.ceil((next-today)/86400000);
 nextOcc.innerText=days===0?'النهارده ذكرى شهرنا 🎉':'ذكرى شهرنا بعد '+days+' يوم ('+next.getDate()+' / '+(next.getMonth()+1)+')';}
 function showPage(name){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on')});
 document.getElementById('page-'+name).classList.add('on');window.scrollTo({top:0,behavior:'smooth'})}
@@ -212,7 +229,7 @@ if(up.error){mainMsg.innerText='متحفظتش: '+up.error.message;return}
 heroImg.src=mainUrl()+'?t='+Date.now();mainMsg.innerText='اتغيرت 💗';showPage('home')};
 async function load(){var r=await sb.from('memories').select('*').order('memory_date',{ascending:false});
 if(r.error){document.getElementById('list-memories').innerHTML='<div class="card">حدث خطأ: '+esc(r.error.message)+'</div>';return}
-all=r.data||[];render()}
+all=r.data||[];render();tick()}
 function card(x,hideMedia){var media='',link=linkOf(x);
 if(!hideMedia&&x.image_url&&isAudio(x))media='<audio controls src="'+esc(x.image_url)+'"></audio>';
 else if(!hideMedia&&x.image_url&&isVideo(x))media='<video controls src="'+esc(x.image_url)+'"></video>';
@@ -221,7 +238,7 @@ var btn=link?'<a class="listen" target="_blank" href="'+esc(link)+'">🎵 اسم
 var body=catOf(x)==='رسايلنا المفضلة'
 ?'<div class="bubble">'+esc(textOf(x))+'</div>'
 :'<p style="white-space:pre-wrap">'+esc(textOf(x))+'</p>';
-var icon=catOf(x)==='أغانينا المفضلة'?'🎵 ':catOf(x)==='رسايلنا المفضلة'?'💌 ':'';
+var icon=catOf(x)==='أغانينا المفضلة'?'🎵 ':catOf(x)==='رسايلنا المفضلة'?'💌 ':catOf(x)==='مناسبات'?'🎉 ':'';
 return '<article class="card memory">'+media+'<h3>'+icon+esc(x.title)+'</h3>'+body+btn+'<div class="small">♥ '+esc(x.name)+' • '+esc(x.memory_date)+' • '+esc(catOf(x))+'</div><button class="del" onclick="delMemory(\''+x.id+'\')">🗑️ امسح<small>Delete</small></button></article>'}
 function fill(id,data,empty,hideMedia){document.getElementById(id).innerHTML=data.length?data.map(function(x){return card(x,hideMedia)}).join(''):'<div class="card">'+empty+'</div>'}
 function render(){
@@ -234,27 +251,27 @@ fill('list-memories',all.filter(function(x){return catOf(x)==='ذكريات كت
 fill('list-places',all.filter(function(x){return catOf(x)==='أماكن'}),'لسه مفيش أماكن 📍');
 fill('list-firstMeet',all.filter(function(x){return catOf(x)==='أول مقابلة'}),'لسه مضفتش حاجة عن أول مقابلة 💗');
 fill('list-firstOut',all.filter(function(x){return catOf(x)==='أول خروجة'}),'لسه مضفتش حاجة عن أول خروجة ✨');
-fill('list-occasions',all.filter(function(x){return catOf(x)==='مناسبات'}),'لسه مفيش مناسبات 🎉');
+fill('list-occasions',all.filter(function(x){return catOf(x)==='مناسبات'}).sort(function(a,b){return String(a.memory_date||'').localeCompare(String(b.memory_date||''))}),'لسه مفيش مناسبات، دوس ضيف هنا وحط أول مناسبة بتاريخها الجاي 🎉');
 fill('list-questions',all.filter(function(x){return catOf(x)==='أسئلة بينا'}),'لسه مفيش إجابات، جاوب أول سؤال ❓',true);
 var ow=all.filter(function(x){return catOf(x)==='افتح لما'});
 document.getElementById('list-openWhen').innerHTML=ow.length?ow.map(function(x){
 return '<article class="card memory"><details><summary>💌 '+esc(x.title)+'</summary><p style="white-space:pre-wrap">'+esc(textOf(x))+'</p>'+(x.image_url?'<img src="'+esc(x.image_url)+'">':'')+'<div class="small">♥ '+esc(x.name)+' • '+esc(x.memory_date)+'</div></details><button class="del" onclick="delMemory(\''+x.id+'\')">🗑️ امسح<small>Delete</small></button></article>'}).join('')
-:'<div class="card">لسه مفيش رسايل، دوس ضيف واختار افتح لما واكتب أول رسالة 💌</div>';
+:'<div class="card">لسه مفيش رسايل، دوس ضيف هنا واكتب أول رسالة 💌</div>';
 var wishes=all.filter(function(x){return catOf(x)==='أمنياتنا'});
 document.getElementById('list-wishes').innerHTML=wishes.length?wishes.map(function(x){
 var done=/DONE$/.test(String(x.note||'').trim());
 return '<article class="card memory wish'+(done?' done':'')+'"><h3>'+(done?'✅ ':'✨ ')+esc(x.title)+'</h3><p style="white-space:pre-wrap">'+esc(textOf(x))+'</p><div class="small">♥ '+esc(x.name)+' • '+esc(x.memory_date)+'</div><button class="back" onclick="toggleWish(\''+x.id+'\')">'+(done?'لسه ما اتحققتش':'اتحققت ✅')+'<small>Done</small></button><button class="del" onclick="delMemory(\''+x.id+'\')">🗑️ امسح<small>Delete</small></button></article>'}).join('')
-:'<div class="card">لسه مفيش أمنيات، دوس ضيف واختار أمنياتنا واكتب أول أمنية ✨</div>';
+:'<div class="card">لسه مفيش أمنيات، دوس ضيف هنا واكتب أول أمنية ✨</div>';
 var tl=all.filter(function(x){return catOf(x)!=='عدّاد بحبك'}).slice().sort(function(a,b){return String(a.memory_date||'').localeCompare(String(b.memory_date||''))});
 document.getElementById('list-timeline').innerHTML=tl.length?tl.map(function(x){
-return '<div class="item"><b>'+esc(x.memory_date)+'</b><br><b>'+esc(x.title)+'</b> <span class="small">('+esc(catOf(x))+' • '+esc(x.name)+')</span><p style="white-space:pre-wrap;margin:4px 0">'+esc(textOf(x))+'</p></div>'}).join('')
+return '<div class="item"><b>'+esc(x.memory_date)+'</b><br><b>'+esc(x.title)+'</b> <span class="small">('+esc(catOf(x))+' • '+esc(x.name)+')</span><p style="white-space:pre-wrap;margin:4px 0">'+esc(textOf(x))+'</p><button class="del" onclick="delMemory(\''+x.id+'\')">🗑️ امسح دي<small>Delete</small></button></div>'}).join('')
 :'<p class="muted">لسه مفيش حاجة في خط حكايتنا 🛤️</p>';
 }
 async function addLove(){
 var r=await sb.from('memories').insert({name:loveWho.value,title:'بحبك',note:'[عدّاد بحبك] بحبك',memory_date:new Date().toISOString().slice(0,10),image_url:null});
 if(r.error){alert('متحفظتش: '+r.error.message);return}load()}
 function randomMemory(){
-var pool=all.filter(function(x){return ['عدّاد بحبك','أمنياتنا','افتح لما'].indexOf(catOf(x))<0});
+var pool=all.filter(function(x){return ['عدّاد بحبك','أمنياتنا','افتح لما','مناسبات'].indexOf(catOf(x))<0});
 if(!pool.length){randomBox.innerHTML='<p class="muted">لسه مفيش ذكريات، ضيف أول ذكرى الأول 🎲</p>';return}
 randomBox.innerHTML=card(pool[Math.floor(Math.random()*pool.length)])}
 async function saveAnswer(){
