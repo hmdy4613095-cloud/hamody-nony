@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>حمودي ونوني</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Cairo',Tahoma,Arial,sans-serif;color:#7c294b;background:radial-gradient(circle at 10% 5%,#fff 0,#ffe0ec 30%,transparent 55%),radial-gradient(circle at 90% 95%,#ffc2d6,#ffeef5 48%,#fff8fb);min-height:100vh;padding:16px 14px 110px;overflow-x:hidden}
+.heart{position:fixed;color:#f58bb0;opacity:.5;animation:float 8s linear infinite;pointer-events:none;z-index:0}@keyframes float{from{transform:translateY(110vh)}to{transform:translateY(-10vh) rotate(30deg)}}
+.wrap{max-width:520px;margin:auto;position:relative;z-index:1}.card{background:rgba(255,255,255,.86);border:1px solid #ffd0df;border-radius:30px;padding:20px;margin:16px 0;box-shadow:0 14px 38px rgba(231,84,128,.18);text-align:center}
+h1,h2,h3{font-family:'Aref Ruqaa',serif}h1{font-size:44px;margin:4px;color:#b92b5f;line-height:1.5}h2{font-size:30px;margin:4px;color:#b92b5f;line-height:1.6}
+.en{letter-spacing:2px;color:#c95d85;font-style:italic;font-size:13px}.muted{color:#a85d78}
+.arch{position:relative;border-radius:190px 190px 28px 28px;overflow:hidden;border:6px solid #fff;box-shadow:0 14px 35px #efb8ca;background:#ffe3ee}
+.arch img{width:100%;height:420px;object-fit:cover;object-position:center 25%;display:block}
+.archText{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:88%;background:rgba(255,255,255,.78);border:1px solid #ffd0df;border-radius:24px;padding:7px 18px 9px;color:#8a2d52;box-shadow:0 6px 18px rgba(214,51,108,.22);line-height:1.45}
+.archText b{font-family:'Aref Ruqaa',serif;font-size:20px;color:#b92b5f}
+.archText .en2{display:block;font-size:11px;letter-spacing:1px;color:#c95d85;font-style:italic}
+.archText .date{display:block;font-size:14px;font-weight:900;color:#d6336c}
+.rose{position:absolute;font-size:38px}.r1{right:8px;top:105px}.r2{left:8px;bottom:8px}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.box{background:#fff0f5;border-radius:18px;padding:13px 2px;border:1px solid #ffd0df}.num{font-size:30px;font-weight:900;color:#d6336c}.lab{font-size:13px;font-weight:700}.lab small{display:block;color:#c95d85;font-size:10px;letter-spacing:1px}
+.bigGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.bigTile{border-radius:28px;padding:24px 8px;border:2px solid #fff;font-weight:900;cursor:pointer;text-align:center;color:#fff;box-shadow:0 12px 28px rgba(214,51,108,.35);font-size:19px;line-height:1.5}
+.bigTile span{display:block;font-size:52px;margin-bottom:4px}.bigTile small{display:block;opacity:.92;font-size:12px;letter-spacing:1px;font-style:italic}
+.bigPhotos{background:linear-gradient(145deg,#ff9eb8,#ff5c8a 55%,#d81b60)}
+.bigVideos{background:linear-gradient(145deg,#ffb3c6,#f43f5e 55%,#be123c)}
+.scrollRow{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.scrollRow::-webkit-scrollbar{display:none}
+.win{flex:0 0 31%;scroll-snap-align:start;cursor:pointer;text-align:center}
+.winBox{height:165px;border-radius:95px 95px 22px 22px;border:3px solid #fff;box-shadow:0 10px 24px rgba(231,84,128,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:42px;color:#fff;position:relative}
+.win p{font-weight:900;margin:9px 0 0;line-height:1.5}.win small{display:block;color:#b06a84;font-size:11px;letter-spacing:.5px;font-style:italic}
+.winBox:after{content:"+";position:absolute;bottom:10px;left:10px;width:28px;height:28px;line-height:28px;border-radius:50%;background:#fff;color:#e75480;font-size:20px;font-weight:bold}
+.w1{background:linear-gradient(#ffd9e7,#ff8fb5)}.w2{background:linear-gradient(#ffe3ee,#f43f5e)}
+.w3{background:linear-gradient(#ffd9e7,#e75480)}.w4{background:linear-gradient(#fff0f5,#ff7aa8)}
+.w5{background:linear-gradient(#ffe3ee,#d81b60)}.w6{background:linear-gradient(#ffd9e7,#be123c)}
+.w7{background:linear-gradient(#ffb3c6,#c2185b)}.w8{background:linear-gradient(#ffc2d6,#e11d48)}
+input,textarea,select,button{width:100%;padding:13px;margin:7px 0;border-radius:16px;border:1px solid #f3b7ca;font-size:16px;font-family:'Cairo',inherit;background:#fff}
+button{background:linear-gradient(135deg,#ff7aa8,#e75480);color:#fff;border:0;font-weight:900;cursor:pointer}
+button small{display:block;font-size:11px;letter-spacing:1px;font-style:italic;opacity:.9}
+.del{background:#fff;color:#c0392b;border:1px solid #f0b8c8}
+.back{background:#fff;color:#b92b5f;border:1px solid #f3b7ca}
+.listen{display:block;text-decoration:none;text-align:center;background:linear-gradient(135deg,#f43f5e,#be123c);color:#fff;font-weight:900;padding:13px;border-radius:16px;margin:10px 0}
+.bubble{background:linear-gradient(145deg,#fff0f5,#ffd9e7);border:1px solid #ffb3c6;border-radius:26px 26px 26px 6px;padding:18px;text-align:right;font-size:18px;line-height:1.9;white-space:pre-wrap;box-shadow:0 8px 20px rgba(231,84,128,.18)}
+.bubble:before{content:"💌 ";font-size:22px}
+.loveBtn{font-size:24px;border-radius:30px;padding:18px;background:linear-gradient(145deg,#ff5c8a,#be123c)}
+#loveCount{font-size:44px;font-weight:900;color:#d6336c}
+details{background:linear-gradient(145deg,#fff0f5,#ffd9e7);border:1px solid #ffb3c6;border-radius:24px;padding:16px;text-align:right}
+summary{font-weight:900;cursor:pointer;font-size:18px;color:#b92b5f}
+.wish{text-align:right}.wish.done{opacity:.65}.wish.done h3{text-decoration:line-through}
+.timeline{text-align:right;border-right:3px solid #ff8fb5;padding-right:18px;margin:10px 6px}
+.timeline .item{position:relative;margin:0 0 18px}.timeline .item:before{content:"♥";position:absolute;right:-31px;top:0;width:24px;height:24px;line-height:24px;text-align:center;background:#e75480;color:#fff;border-radius:50%;font-size:13px}
+.pinBoxes{display:flex;gap:10px;justify-content:center;direction:ltr;margin:16px}.pinBoxes div{width:52px;height:62px;background:#fff;border:1px solid #f3b7ca;border-radius:16px;font-size:30px;line-height:62px;color:#d6336c}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;max-width:310px;margin:auto}.keys button{background:#fff;color:#b92b5f;font-size:25px;border-radius:50%;height:70px;box-shadow:0 7px 18px #f2c7d5}
+#site{display:none}.page{display:none}.page.on{display:block}
+.memory{text-align:right}.memory img,.memory video{width:100%;border-radius:22px}.memory audio{width:100%;margin:8px 0}.small{color:#a85d78;font-size:13px}
+nav{position:fixed;bottom:12px;left:12px;right:12px;max-width:520px;margin:auto;background:rgba(255,255,255,.96);border:1px solid #ffd0df;border-radius:27px;display:grid;grid-template-columns:repeat(6,1fr);padding:9px 4px;z-index:5;text-align:center;font-size:11px;font-weight:700;line-height:1.35}nav div{cursor:pointer}nav span{display:block;font-size:21px}nav small{display:block;color:#c95d85;font-size:9px;letter-spacing:.5px;font-style:italic}
+.lockIcon{width:82px;height:82px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#ff8fb5,#e75480);color:#fff;font-size:38px;line-height:82px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="card" id="lock">
+<div>💛 ♥ 💛</div><h1>حمودي ونوني</h1><div class="en">Hmoudy &amp; Nouni</div>
+<p class="muted">ذكرياتنا مكان صغير يجمع حكايتنا<br><span class="en">Our memories, one little place for our story</span></p>
+<p>♥ 19 / 11 / 2026 ♥</p>
+<div class="lockIcon">🔒</div><h2>كلمة السر</h2><div class="en">Password</div>
+<p class="muted">أدخل كلمة السر للدخول إلى عالمنا<br><span class="en">Enter the password to enter our world</span></p>
+<div class="pinBoxes"><div id="p0"></div><div id="p1"></div><div id="p2"></div><div id="p3"></div></div>
+<div class="keys" id="keys"></div>
+<p class="muted">تلميح: يوم بدايتنا... 1911<br><span class="en">Hint: the day we began</span></p><p id="err"></p>
+<p>بحب، صُنع لنا فقط ♥<br><span class="en">Made with love, just for us</span></p>
+<div style="font-size:42px;text-align:left">🌹</div>
+</section>
+<main id="site">
+<div class="page on" id="page-home">
+<section class="card">
+<h1>♥ حمودي ونوني</h1><div class="en">Hmoudy ♥ Nouni</div><br>
+<div class="arch">
+<img id="heroImg" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=900&auto=format&fit=crop">
+<div class="archText"><b>حكايتنا بدأت من هنا</b><span class="en2">Our story started here</span><span class="date">19 / 11 / 2026 ♥</span></div>
+<div class="rose r1">🌹</div><div class="rose r2">🌹🌸</div>
+</div>
+<h3>♥ مع بعض</h3><div class="en">Together</div>
+<p class="muted">منذ 19 / 11 / 2026<br><span class="en">Since 19 / 11 / 2026</span></p>
+<div class="count">
+<div class="box"><div class="num" id="d">0</div><div class="lab">أيام<small>DAYS</small></div></div>
+<div class="box"><div class="num" id="h">00</div><div class="lab">ساعات<small>HOURS</small></div></div>
+<div class="box"><div class="num" id="m">00</div><div class="lab">دقائق<small>MINUTES</small></div></div>
+<div class="box"><div class="num" id="s">00</div><div class="lab">ثواني<small>SECONDS</small></div></div>
+</div>
+<p>♥ وكل ثانية معاك أحلى<br><span class="en">Every second with you is sweeter</span></p>
+<p class="muted">🎂 أقرب مناسبة: <b id="nextOcc"></b><br><span class="en">Next occasion</span></p>
+</section>
+<section class="card">
+<h2>❤️ عدّاد بحبك</h2><div class="en">I Love You Counter</div>
+<div id="loveCount">0</div>
+<p class="muted">مرة قلناها لبعض هنا</p>
+<select id="loveWho"><option>حمودي</option><option>نوني</option></select>
+<button class="loveBtn" onclick="addLove()">بحبك ❤️<small>I love you</small></button>
+<button class="back" onclick="randomMemory()">🎲 فكّرني بذكرى<small>Random Memory</small></button>
+<div id="randomBox"></div>
+</section>
+<section class="bigGrid">
+<div class="bigTile bigPhotos" onclick="showPage('photos')"><span>📸</span>صورنا<small>Our Photos</small></div>
+<div class="bigTile bigVideos" onclick="showPage('videos')"><span>🎬</span>فيديوهاتنا<small>Our Videos</small></div>
+</section>
+<section class="card" style="text-align:right">
+<div style="display:flex;justify-content:space-between;align-items:start"><b>لحظاتنا<small style="display:block;color:#c95d85;font-style:italic">Our Moments</small></b><span class="muted">اسحب شمال ويمين ♥<small style="display:block;font-style:italic">Swipe left &amp; right</small></span></div>
+<div class="scrollRow">
+<div class="win" onclick="showPage('openWhen')"><div class="winBox w8">💌</div><p>افتح لما...</p><small>Open When</small></div>
+<div class="win" onclick="showPage('wishes')"><div class="winBox w5">✨</div><p>أمنياتنا</p><small>Our Wishes</small></div>
+<div class="win" onclick="showPage('questions')"><div class="winBox w7">❓</div><p>أسئلة بينا</p><small>Questions For Us</small></div>
+<div class="win" onclick="showPage('timeline')"><div class="winBox w3">🛤️</div><p>خط حكايتنا</p><small>Our Timeline</small></div>
+<div class="win" onclick="showPage('songs')"><div class="winBox w7">🎵</div><p>أغانينا المفضلة</p><small>Favorite Songs</small></div>
+<div class="win" onclick="showPage('messages')"><div class="winBox w8">💌</div><p>رسايلنا المفضلة</p><small>Favorite Messages</small></div>
+<div class="win" onclick="showPage('memories')"><div class="winBox w1">✍️</div><p>ذكريات كتابة</p><small>Written Memories</small></div>
+<div class="win" onclick="showPage('places')"><div class="winBox w2">📍</div><p>أماكننا</p><small>Our Places</small></div>
+<div class="win" onclick="showPage('firstMeet')"><div class="winBox w3">💗</div><p>أول مقابلة</p><small>First Meeting</small></div>
+<div class="win" onclick="showPage('firstOut')"><div class="winBox w4">✨</div><p>أول خروجة</p><small>First Date</small></div>
+<div class="win" onclick="showPage('occasions')"><div class="winBox w5">🎉</div><p>مناسباتنا</p><small>Our Occasions</small></div>
+<div class="win" onclick="showPage('add')"><div class="winBox w6">➕</div><p>ضيف جديد</p><small>Add New</small></div>
+</div>
+</section>
+</div>
+<div class="page" id="page-openWhen"><div class="card"><h2>💌 افتح لما...</h2><div class="en">Open When</div><p class="muted">دوس على الرسالة عشان تفتحها</p><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-openWhen"></div></div>
+<div class="page" id="page-wishes"><div class="card"><h2>✨ أمنياتنا</h2><div class="en">Our Wishes</div><p class="muted">حاجات نفسنا نعملها مع بعض</p><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-wishes"></div></div>
+<div class="page" id="page-questions">
+<div class="card"><h2>❓ أسئلة بينا</h2><div class="en">Questions For Us</div>
+<p id="questionText" style="font-size:20px;font-weight:900"></p>
+<button class="back" onclick="newQuestion()">سؤال تاني 🎲<small>Another Question</small></button>
+<select id="qWho"><option>حمودي</option><option>نوني</option></select>
+<textarea id="qAnswer" rows="4" placeholder="اكتب إجابتك هنا"></textarea>
+<button onclick="saveAnswer()">احفظ إجابتي<small>Save My Answer</small></button><p id="qMsg"></p>
+<button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div>
+<div id="list-questions"></div></div>
+<div class="page" id="page-timeline"><div class="card"><h2>🛤️ خط حكايتنا</h2><div class="en">Our Timeline</div><p class="muted">كل حاجة بالترتيب من أول يوم</p><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button><div class="timeline" id="list-timeline"></div></div></div>
+<div class="page" id="page-photos"><div class="card"><h2>📸 صورنا</h2><div class="en">Our Photos</div><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-photos"></div></div>
+<div class="page" id="page-videos"><div class="card"><h2>🎬 فيديوهاتنا</h2><div class="en">Our Videos</div><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-videos"></div></div>
+<div class="page" id="page-songs"><div class="card"><h2>🎵 أغانينا المفضلة</h2><div class="en">Favorite Songs</div><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-songs"></div></div>
+<div class="page" id="page-messages"><div class="card"><h2>💌 رسايلنا المفضلة</h2><div class="en">Favorite Messages</div><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-messages"></div></div>
+<div class="page" id="page-memories"><div class="card"><h2>✍️ ذكريات كتابة</h2><div class="en">Written Memories</div><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-memories"></div></div>
+<div class="page" id="page-places"><div class="card"><h2>📍 أماكننا</h2><div class="en">Our Places</div><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-places"></div></div>
+<div class="page" id="page-firstMeet"><div class="card"><h2>💗 أول مقابلة</h2><div class="en">First Meeting</div><p class="muted">19 / 11 / 2026 ♥</p><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-firstMeet"></div></div>
+<div class="page" id="page-firstOut"><div class="card"><h2>✨ أول خروجة</h2><div class="en">First Date</div><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-firstOut"></div></div>
+<div class="page" id="page-occasions"><div class="card"><h2>🎉 مناسباتنا</h2><div class="en">Our Occasions</div><button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></div><div id="list-occasions"></div></div>
+<div class="page" id="page-add">
+<section class="card"><h2>ضيف جديد ♥</h2><div class="en">Add New</div>
+<p class="muted">اختار دي تبع ايه، وهتروح لصفحتها لوحدها<br><span class="en">Choose a category</span></p>
+<select id="who"><option>حمودي</option><option>نوني</option></select>
+<select id="cat">
+<option>صور</option><option>فيديوهات</option><option>أغانينا المفضلة</option><option>رسايلنا المفضلة</option>
+<option>افتح لما</option><option>أمنياتنا</option><option>ذكريات كتابة</option><option>أماكن</option>
+<option>أول مقابلة</option><option>أول خروجة</option><option>مناسبات</option>
+</select>
+<input id="ttl" placeholder="العنوان / اسم الأغنية / افتح لما تزعلي / الأمنية">
+<textarea id="note" rows="5" placeholder="اكتب اللي حصل / نص الرسالة / تفاصيل الأمنية"></textarea>
+<input id="songLink" placeholder="رابط الأغنية يوتيوب أو سبوتيفاي (اختياري)" dir="ltr">
+<input id="dt" type="date"><input id="photo" type="file" accept="image/*,video/*,audio/*">
+<button id="save">احفظ<small>Save</small></button><p id="msg"></p>
+<button class="back" onclick="showPage('home')">رجوع<small>Back</small></button></section>
+<section class="card"><h2>حط صورتنا خلفية 📸</h2><div class="en">Our Background Photo</div>
+<p class="muted">اختار صورتكم من الموبايل ودوس حفظ</p>
+<input id="mainPhoto" type="file" accept="image/*">
+<button id="saveMain">احفظ صورة الخلفية<small>Save Background</small></button><p id="mainMsg"></p></section>
+</div>
+</main>
+</div>
+<nav id="nav" style="display:none">
+<div onclick="showPage('home')"><span>🏠</span>الرئيسية<small>Home</small></div>
+<div onclick="showPage('photos')"><span>📸</span>الصور<small>Photos</small></div>
+<div onclick="showPage('videos')"><span>🎬</span>الفيديوهات<small>Videos</small></div>
+<div onclick="showPage('songs')"><span>🎵</span>أغانينا<small>Songs</small></div>
+<div onclick="showPage('messages')"><span>💌</span>رسايلنا<small>Messages</small></div>
+<div onclick="showPage('add')"><span>➕</span>ضيف<small>Add</small></div>
+</nav>
+<script>
+for(var i=0;i<24;i++){var e=document.createElement('div');e.className='heart';e.innerText=['💗','🌸','♥'][i%3];e.style.left=(Math.random()*100)+'vw';e.style.fontSize=(14+Math.random()*24)+'px';e.style.animationDelay=(-Math.random()*8)+'s';document.body.appendChild(e)}
+var sb=null;try{sb=window.supabase.createClient("https://qmwnavxgyifqsuyrilri.supabase.co","sb_publishable_nIkVGXf5wO80YVd68nglKg_ZiBgqzVC")}catch(e){}
+var pin="",all=[];
+var questions=["ايه أول حاجة لفتت نظرك فيا؟","ايه أحلى لحظة عشناها لحد دلوقتي؟","لو هنسافر مكان واحد مع بعض، تختار فين؟","ايه الأغنية اللي بتفكرك بيا؟","ايه أكتر حاجة بتضحكك مني؟","نفسك نعمل ايه في ذكرى الشهر الجاي؟","ايه أول رسالة مني لسه فاكرها؟","لو هتوصفنا في كلمة واحدة، هتكون ايه؟","ايه المكان اللي نفسك نرجعله تاني؟","ايه الحاجة الصغيرة اللي بعملها وبتفرق معاك؟"];
+var currentQuestion="";
+function newQuestion(){currentQuestion=questions[Math.floor(Math.random()*questions.length)];questionText.innerText=currentQuestion}
+newQuestion();
+[1,2,3,4,5,6,7,8,9,"",0,"⌫"].forEach(function(k){var b=document.createElement('button');b.innerText=k;b.onclick=function(){press(k)};keys.appendChild(b)});
+function press(k){if(k==="")return;if(k==="⌫")pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;
+for(var j=0;j<4;j++)document.getElementById('p'+j).innerText=pin[j]||"";
+if(pin.length===4){if(pin==="1911")openSite();else{err.innerText="كلمة السر غلط / Wrong password";pin="";setTimeout(function(){for(var j=0;j<4;j++)document.getElementById('p'+j).innerText=""},600)}}}
+function openSite(){lock.style.display='none';site.style.display='block';nav.style.display='grid';tick();setInterval(tick,1000);load();loadMain()}
+function pad(n){return String(n).padStart(2,'0')}
+function tick(){var sec=Math.max(0,Math.floor((Date.now()-new Date("2026-11-19T01:28:00"))/1000));
+d.innerText=Math.floor(sec/86400);h.innerText=pad(Math.floor(sec%86400/3600));m.innerText=pad(Math.floor(sec%3600/60));s.innerText=pad(sec%60);
+var now=new Date(),next=new Date(now.getFullYear(),now.getMonth(),19);
+if(now.getDate()>19)next=new Date(now.getFullYear(),now.getMonth()+1,19);
+var days=Math.ceil((next-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+nextOcc.innerText=days===0?'النهارده ذكرى شهرنا 🎉':'ذكرى شهرنا بعد '+days+' يوم ('+next.getDate()+' / '+(next.getMonth()+1)+')';}
+function showPage(name){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on')});
+document.getElementById('page-'+name).classList.add('on');window.scrollTo({top:0,behavior:'smooth'})}
+function esc(x){return String(x||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function catOf(x){var m=String(x.note||'').match(/^\[([^\]]+)\]/);return m?m[1]:'ذكريات كتابة'}
+function linkOf(x){var m=String(x.note||'').match(/LINK:(\S+)/);return m?m[1]:''}
+function textOf(x){return String(x.note||'').replace(/^\[[^\]]+\]\s*/,'').replace(/\s*LINK:\S+/,'').replace(/\s*DONE$/,'')}
+function isVideo(x){return catOf(x)==='فيديوهات'||/\.(mp4|mov|webm)(\?|$)/i.test(x.image_url||'')}
+function isAudio(x){return /\.(mp3|m4a|ogg|wav)(\?|$)/i.test(x.image_url||'')}
+function mainUrl(){return sb.storage.from('photos').getPublicUrl('main.jpg').data.publicUrl}
+function loadMain(){var u=mainUrl()+'?t='+Date.now();var t=new Image();t.onload=function(){heroImg.src=u};t.src=u}
+saveMain.onclick=async function(){var file=mainPhoto.files[0];if(!file){mainMsg.innerText='اختار صورة الأول';return}
+mainMsg.innerText='بيتحفظ...';
+var up=await sb.storage.from('photos').upload('main.jpg',file,{upsert:true,contentType:file.type});
+if(up.error){mainMsg.innerText='متحفظتش: '+up.error.message;return}
+heroImg.src=mainUrl()+'?t='+Date.now();mainMsg.innerText='اتغيرت 💗';showPage('home')};
+async function load(){var r=await sb.from('memories').select('*').order('memory_date',{ascending:false});
+if(r.error){document.getElementById('list-memories').innerHTML='<div class="card">حدث خطأ: '+esc(r.error.message)+'</div>';return}
+all=r.data||[];render()}
+function card(x,hideMedia){var media='',link=linkOf(x);
+if(!hideMedia&&x.image_url&&isAudio(x))media='<audio controls src="'+esc(x.image_url)+'"></audio>';
+else if(!hideMedia&&x.image_url&&isVideo(x))media='<video controls src="'+esc(x.image_url)+'"></video>';
+else if(!hideMedia&&x.image_url)media='<img src="'+esc(x.image_url)+'">';
+var btn=link?'<a class="listen" target="_blank" href="'+esc(link)+'">🎵 اسمع الأغنية<br><small>Listen</small></a>':'';
+var body=catOf(x)==='رسايلنا المفضلة'
+?'<div class="bubble">'+esc(textOf(x))+'</div>'
+:'<p style="white-space:pre-wrap">'+esc(textOf(x))+'</p>';
+var icon=catOf(x)==='أغانينا المفضلة'?'🎵 ':catOf(x)==='رسايلنا المفضلة'?'💌 ':'';
+return '<article class="card memory">'+media+'<h3>'+icon+esc(x.title)+'</h3>'+body+btn+'<div class="small">♥ '+esc(x.name)+' • '+esc(x.memory_date)+' • '+esc(catOf(x))+'</div><button class="del" onclick="delMemory(\''+x.id+'\')">🗑️ امسح<small>Delete</small></button></article>'}
+function fill(id,data,empty,hideMedia){document.getElementById(id).innerHTML=data.length?data.map(function(x){return card(x,hideMedia)}).join(''):'<div class="card">'+empty+'</div>'}
+function render(){
+loveCount.innerText=all.filter(function(x){return catOf(x)==='عدّاد بحبك'}).length;
+fill('list-photos',all.filter(function(x){return x.image_url&&!isVideo(x)&&!isAudio(x)&&['أغانينا المفضلة','رسايلنا المفضلة','افتح لما'].indexOf(catOf(x))<0}),'لسه مفيش صور 📸');
+fill('list-videos',all.filter(function(x){return x.image_url&&isVideo(x)}),'لسه مفيش فيديوهات 🎬');
+fill('list-songs',all.filter(function(x){return catOf(x)==='أغانينا المفضلة'}),'لسه مفيش أغاني 🎵');
+fill('list-messages',all.filter(function(x){return catOf(x)==='رسايلنا المفضلة'}),'لسه مفيش رسايل 💌');
+fill('list-memories',all.filter(function(x){return catOf(x)==='ذكريات كتابة'||catOf(x)==='ذكريات'}),'لسه مفيش كتابة ✍️',true);
+fill('list-places',all.filter(function(x){return catOf(x)==='أماكن'}),'لسه مفيش أماكن 📍');
+fill('list-firstMeet',all.filter(function(x){return catOf(x)==='أول مقابلة'}),'لسه مضفتش حاجة عن أول مقابلة 💗');
+fill('list-firstOut',all.filter(function(x){return catOf(x)==='أول خروجة'}),'لسه مضفتش حاجة عن أول خروجة ✨');
+fill('list-occasions',all.filter(function(x){return catOf(x)==='مناسبات'}),'لسه مفيش مناسبات 🎉');
+fill('list-questions',all.filter(function(x){return catOf(x)==='أسئلة بينا'}),'لسه مفيش إجابات، جاوب أول سؤال ❓',true);
+var ow=all.filter(function(x){return catOf(x)==='افتح لما'});
+document.getElementById('list-openWhen').innerHTML=ow.length?ow.map(function(x){
+return '<article class="card memory"><details><summary>💌 '+esc(x.title)+'</summary><p style="white-space:pre-wrap">'+esc(textOf(x))+'</p>'+(x.image_url?'<img src="'+esc(x.image_url)+'">':'')+'<div class="small">♥ '+esc(x.name)+' • '+esc(x.memory_date)+'</div></details><button class="del" onclick="delMemory(\''+x.id+'\')">🗑️ امسح<small>Delete</small></button></article>'}).join('')
+:'<div class="card">لسه مفيش رسايل، دوس ضيف واختار افتح لما واكتب أول رسالة 💌</div>';
+var wishes=all.filter(function(x){return catOf(x)==='أمنياتنا'});
+document.getElementById('list-wishes').innerHTML=wishes.length?wishes.map(function(x){
+var done=/DONE$/.test(String(x.note||'').trim());
+return '<article class="card memory wish'+(done?' done':'')+'"><h3>'+(done?'✅ ':'✨ ')+esc(x.title)+'</h3><p style="white-space:pre-wrap">'+esc(textOf(x))+'</p><div class="small">♥ '+esc(x.name)+' • '+esc(x.memory_date)+'</div><button class="back" onclick="toggleWish(\''+x.id+'\')">'+(done?'لسه ما اتحققتش':'اتحققت ✅')+'<small>Done</small></button><button class="del" onclick="delMemory(\''+x.id+'\')">🗑️ امسح<small>Delete</small></button></article>'}).join('')
+:'<div class="card">لسه مفيش أمنيات، دوس ضيف واختار أمنياتنا واكتب أول أمنية ✨</div>';
+var tl=all.filter(function(x){return catOf(x)!=='عدّاد بحبك'}).slice().sort(function(a,b){return String(a.memory_date||'').localeCompare(String(b.memory_date||''))});
+document.getElementById('list-timeline').innerHTML=tl.length?tl.map(function(x){
+return '<div class="item"><b>'+esc(x.memory_date)+'</b><br><b>'+esc(x.title)+'</b> <span class="small">('+esc(catOf(x))+' • '+esc(x.name)+')</span><p style="white-space:pre-wrap;margin:4px 0">'+esc(textOf(x))+'</p></div>'}).join('')
+:'<p class="muted">لسه مفيش حاجة في خط حكايتنا 🛤️</p>';
+}
+async function addLove(){
+var r=await sb.from('memories').insert({name:loveWho.value,title:'بحبك',note:'[عدّاد بحبك] بحبك',memory_date:new Date().toISOString().slice(0,10),image_url:null});
+if(r.error){alert('متحفظتش: '+r.error.message);return}load()}
+function randomMemory(){
+var pool=all.filter(function(x){return ['عدّاد بحبك','أمنياتنا','افتح لما'].indexOf(catOf(x))<0});
+if(!pool.length){randomBox.innerHTML='<p class="muted">لسه مفيش ذكريات، ضيف أول ذكرى الأول 🎲</p>';return}
+randomBox.innerHTML=card(pool[Math.floor(Math.random()*pool.length)])}
+async function saveAnswer(){
+if(!qAnswer.value.trim()){qMsg.innerText='اكتب إجابتك الأول';return}
+var r=await sb.from('memories').insert({name:qWho.value,title:currentQuestion,note:'[أسئلة بينا] '+qAnswer.value,memory_date:new Date().toISOString().slice(0,10),image_url:null});
+if(r.error){qMsg.innerText='متحفظتش: '+r.error.message;return}
+qMsg.innerText='اتحفظت 💗';qAnswer.value='';load()}
+async function toggleWish(id){
+var x=all.find(function(y){return String(y.id)===String(id)});if(!x)return;
+var note=String(x.note||'').trim();
+note=/DONE$/.test(note)?note.replace(/\s*DONE$/,''):note+' DONE';
+var r=await sb.from('memories').update({note:note}).eq('id',id);
+if(r.error){alert('متغيرتش: '+r.error.message);return}load()}
+async function delMemory(id){if(!confirm('متأكد إنك عايز تمسح دي؟ مش هترجع تاني'))return;
+var r=await sb.from('memories').delete().eq('id',id);
+if(r.error){alert('متمسحتش: '+r.error.message);return}load()}
+dt.value=new Date().toISOString().slice(0,10);
+save.onclick=async function(){msg.innerText='بيتحفظ...';var url=null,file=photo.files[0];
+if(file&&cat.value!=='ذكريات كتابة'){var path=Date.now()+'.'+(file.name.split('.').pop()||'jpg');var up=await sb.storage.from('photos').upload(path,file);if(up.error){msg.innerText='الملف متحفظش: '+up.error.message;return}url=sb.storage.from('photos').getPublicUrl(path).data.publicUrl}
+var fullNote='['+cat.value+'] '+note.value+(songLink.value.trim()?' LINK:'+songLink.value.trim():'');
+var r=await sb.from('memories').insert({name:who.value,title:ttl.value,note:fullNote,memory_date:dt.value||null,image_url:url});
+if(r.error){msg.innerText='حصلت مشكلة: '+r.error.message;return}
+msg.innerText='اتحفظت 💗';ttl.value='';note.value='';songLink.value='';photo.value='';await load();
+var pages={'صور':'photos','فيديوهات':'videos','أغانينا المفضلة':'songs','رسايلنا المفضلة':'messages','افتح لما':'openWhen','أمنياتنا':'wishes','ذكريات كتابة':'memories','أماكن':'places','أول مقابلة':'firstMeet','أول خروجة':'firstOut','مناسبات':'occasions'};
+showPage(pages[cat.value]||'memories')};
+</script>
+</body>
+</html>
